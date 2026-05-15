@@ -1,0 +1,7 @@
+{
+    "python.pythonPath": "python",
+    "python.analysis.extraPaths": ["./backend"],
+    "python.analysis.diagnosticMode": "workspace",
+    "python.analysis.autoSearchPaths": true,
+    "python.analysis.typeCheckingMode": "basic"
+}

@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>求职者中心 - AI招聘系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-content {
+            flex: 1;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .user-info {
+            margin-right: 20px;
+            font-size: 14px;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 100px);
+        }
+
+        .jobs-section {
+            flex: 1;
+            padding: 15px 30px;
+            background: white;
+            border-right: 1px solid #e0e0e0;
+        }
+
+        .search-container {
+            margin-bottom: 15px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .job-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .job-card {
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .job-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .job-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .job-company {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .job-details {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .job-desc {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .job-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .job-btn:hover {
+            background: #5a6fe0;
+        }
+
+        .back-button {
+            background: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .back-button:hover {
+            background: #e0e0e0;
+        }
+
+        .company-name {
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .company-name:hover {
+            color: #5a6fe0;
+        }
+
+        .job-detail-card {
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .company-detail-card {
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .detail-section {
+            margin-bottom: 20px;
+        }
+
+        .detail-section h3 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .detail-section p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        /* AI简历匹配打分按钮 */
+        .ai-match-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .ai-match-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* AI简历匹配打分模态框 */
+        .ai-match-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .ai-match-modal-content {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .ai-match-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .ai-match-modal-header h3 {
+            margin: 0;
+            color: #333;
+        }
+
+        .ai-match-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .ai-match-close:hover {
+            color: #333;
+        }
+
+        .ai-match-modal-body {
+            padding: 20px;
+        }
+
+        .ai-match-section {
+            margin-bottom: 20px;
+        }
+
+        .ai-match-section h4 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .file-upload {
+            margin-bottom: 15px;
+        }
+
+        .file-upload label {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload label:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-info {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .ai-match-section textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            resize: vertical;
+            font-size: 14px;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.5;
+        }
+
+        .ai-match-section textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .ai-match-actions {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .ai-match-result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+
+        .ai-match-result h4 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .similarity-score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .similarity-level {
+            font-size: 18px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .level-high {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .level-medium {
+            background: #FFC107;
+            color: #333;
+        }
+
+        .level-low {
+            background: #F44336;
+            color: white;
+        }
+
+        .match-reason {
+            text-align: left;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            flex-shrink: 0;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .jobs-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f5f7fa;
+            border-right: 1px solid #e0e0e0;
+        }
+
+        .search-container {
+            padding: 10px 20px;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            flex-shrink: 0;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 18px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+        }
+
+        .job-list {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 100px);
+            position: relative;
+        }
+
+        .ai-assistant {
+            width: 350px;
+            background: white;
+            border-left: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: width 0.3s ease;
+        }
+
+        .ai-toggle {
+            position: absolute;
+            right: 350px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 5px;
+            border-radius: 8px 0 0 8px;
+            cursor: pointer;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            white-space: nowrap;
+            z-index: 1001;
+            transition: all 0.3s ease;
+            width: 40px;
+            text-align: center;
+        }
+
+        .ai-toggle:hover {
+            background: #5a6fe0;
+        }
+
+        .ai-assistant.hidden {
+            width: 0;
+        }
+
+        .ai-assistant.hidden+.ai-toggle {
+            right: 0;
+        }
+
+        .ai-chat-container {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .ai-chat-input {
+            padding: 15px;
+            border-top: 1px solid #e0e0e0;
+            background: #f9f9f9;
+        }
+
+        .ai-chat-input input {
+            width: calc(100% - 80px);
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .ai-chat-input button {
+            width: 60px;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .ai-chat-input button:hover {
+            background: #5a6fe0;
+        }
+
+        .ai-header {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-header h3 {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .session-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .toggle-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            background: #e0e0e0;
+        }
+
+        /* 会话列表样式 */
+        .session-list {
+            background: #f9f9f9;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 10px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .session-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 18px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .session-item:hover {
+            border-color: #667eea;
+        }
+
+        .session-item.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .session-title {
+            font-size: 12px;
+        }
+
+        .session-delete {
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 0;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .session-item:not(.active) .session-delete:hover {
+            background: #f0f0f0;
+        }
+
+        .session-item.active .session-delete:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-container {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message-wrapper {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .message-wrapper.ai {
+            justify-content: flex-start;
+        }
+
+        .message-wrapper.user {
+            justify-content: flex-end;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            line-height: 1.4;
+            font-size: 13px;
+            word-wrap: break-word;
+        }
+
+        .ai-message {
+            background: #f0f4ff;
+            color: #333;
+            border-bottom-left-radius: 4px;
+            text-align: left;
+        }
+
+        .user-message {
+            background: #667eea;
+            color: white;
+            border-bottom-right-radius: 4px;
+            text-align: right;
+        }
+
+        .input-container {
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .send-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .send-btn:hover {
+            background: #5a6fe0;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .jobs-section {
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+            .ai-assistant {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid #e0e0e0;
+                max-height: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>AI招聘系统</h1>
+            <p>求职者中心 - 找到适合您的理想工作</p>
+        </div>
+        <div class="user-info">
+            <span id="userName">游客登录</span>
+        </div>
+        <a href="index.html" class="back-btn">返回身份选择</a>
+    </div>
+
+    <div class="main-container">
+        <!-- 左侧岗位列表 -->
+        <div class="jobs-section">
+            <div class="search-container">
+                <input type="text" class="search-box" placeholder="搜索职位、公司或行业...">
+            </div>
+
+            <div class="job-list" id="jobList">
+                <!-- 职位卡片将通过JavaScript动态生成 -->
+            </div>
+        </div>
+
+        <!-- 右侧AI助手 -->
+        <div class="ai-assistant">
+            <div class="ai-header">
+                <h3>AI求职助手</h3>
+                <div class="session-controls">
+                    <button id="newSessionBtn" class="toggle-btn">新建会话</button>
+                </div>
+            </div>
+
+            <!-- 会话列表 -->
+            <div class="session-list" id="sessionList">
+                <div class="session-item active" data-session-id="1">
+                    <span class="session-title">会话 1</span>
+                    <button class="session-delete">×</button>
+                </div>
+            </div>
+
+            <div class="ai-chat-container" id="chatContainer">
+                <div class="message ai-message">
+                    您好！我是您的AI求职助手，有什么可以帮您的吗？
+                </div>
+                <div class="message user-message">
+                    我想了解前端开发岗位的薪资情况
+                </div>
+                <div class="message ai-message">
+                    前端开发岗位的薪资因地区和经验而异，一般来说：<br>
+                    - 初级前端：8K-15K<br>
+                    - 中级前端：15K-25K<br>
+                    - 高级前端：25K-40K<br>
+                    您可以根据自己的经验和技能水平参考这些范围。
+                </div>
+            </div>
+
+            <div class="ai-chat-input">
+                <input type="text" id="chatInput" placeholder="输入您的问题...">
+                <button id="sendBtn">发送</button>
+            </div>
+        </div>
+
+        <!-- AI助手显示/隐藏按钮 -->
+        <button class="ai-toggle">隐藏AI助手</button>
+    </div>
+
+    <script src="seeker.js"></script>
+</body>
+
+</html>

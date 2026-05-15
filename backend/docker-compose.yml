@@ -1,0 +1,11 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "5000:5000"
+      - "8000:8000"
+    # volumes:  # <--- 加 # 注释掉，暂时屏蔽
+    #   - .:/app
+    environment:
+      - FLASK_ENV=development
+    restart: unless-stopped
