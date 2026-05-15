@@ -215,6 +215,95 @@ cd backend
 docker-compose up -d
 ```
 
+## 运行框架说明
+
+### 系统架构
+
+本项目采用**微服务架构**设计，包含两个核心服务：
+
+| 服务 | 端口 | 职责 |
+|------|------|------|
+| **MCP服务** | 5000 | 提供AI能力接口（简历解析、岗位匹配、OCR、Embedding） |
+| **Web服务** | 8000 | 提供业务逻辑接口（招聘问答、知识库查询） |
+
+### 核心组件关系
+
+```
+用户请求 → Web服务 → 招聘Agent → 工具调用 → 知识库
+                           ↓
+                      MCP服务（AI能力）
+```
+
+### 数据说明 ⚠️
+
+**重要提示：** 工程中包含的所有公司信息、岗位信息、用户账户等数据均为**虚拟演示数据**，仅用于功能演示和开发测试。
+
+**虚拟数据位置：**
+
+| 文件 | 内容 | 说明 |
+|------|------|------|
+| `backend/common/knowledge_base.py` | 公司信息、岗位信息 | 包含智联数科、星途智能科技的模拟数据 |
+| `backend/.env` | API密钥、用户账户 | 包含模拟的API密钥和测试用户账户 |
+
+### 生产环境数据替换
+
+在实际生产使用时，请按照以下步骤替换为真实数据：
+
+#### 1. 替换知识库数据
+
+编辑 `backend/common/knowledge_base.py`：
+
+```python
+# 创建真实的公司信息
+your_company = CompanyInfo(
+    company_name="你的公司名称",
+    address="公司地址",
+    benefits="公司福利描述",
+    remarks="备注信息"
+)
+
+# 创建真实的岗位信息
+your_job = JobInfo(
+    company="你的公司名称",
+    job_name="岗位名称",
+    hiring_count="招聘人数",
+    location="工作地点",
+    work_hours="上班时间",
+    salary="薪资待遇",
+    responsibilities="岗位职责",
+    education="学历要求",
+    experience="经验要求",
+    age_requirement="年龄要求",
+    skills="技能要求",
+    bonus_skills="加分项",
+    remarks="备注"
+)
+
+# 更新 total_company_jobs 字典
+total_company_jobs = {
+    "你的公司名称": {
+        "company_info": your_company,
+        "jobs": [your_job, ...]
+    }
+}
+```
+
+#### 2. 配置真实API密钥
+
+编辑 `backend/.env`：
+
+```env
+# DeepSeek API（替换为你的真实密钥）
+DEEPSEEK_API_KEY="your-real-api-key"
+
+# Embedding API（替换为你的真实配置）
+BGE_M3_API_KEY="your-real-api-key"
+```
+
+#### 3. 清理测试用户
+
+`.env` 文件中的用户账户为测试用途，生产环境建议集成真实的用户认证系统。
+
 ## 项目特点
 
 - ✅ 基于大语言模型的智能招聘助手
